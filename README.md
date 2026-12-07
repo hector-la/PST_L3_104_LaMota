@@ -1,4 +1,40 @@
-# Laboratorio 3: Estructura de un backend
+# Backend para un sensor IoT con FastAPI y ESP8266
+
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![ESP8266](https://img.shields.io/badge/ESP8266-PlatformIO-F5822A?style=flat-square&logo=platformio&logoColor=white)
+
+*Course project: a FastAPI backend that receives temperature and humidity from an ESP8266 and tells it which color its RGB LED should show.*
+
+Laboratorio 3 de **Programación de Sistemas Telemáticos (PST)**, ESPOL. La idea fue entender cómo se organiza un backend: leer una API ya hecha, ejecutarla, romperla a propósito para ver los errores, modificarla y conectarla a un dispositivo real.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  E["ESP8266<br/>DHT22 + LED RGB"] -- "POST /lecturas cada 5 s" --> R["routes.py"]
+  R --> S["schemas.py<br/>valida el JSON"]
+  S --> V["services.py<br/>guarda y calcula"]
+  V --> T[("store.py<br/>memoria")]
+  R -- "201 + color del LED" --> E
+```
+
+Cada archivo tiene un trabajo: `routes.py` define las rutas, `schemas.py` valida los datos (y devuelve 422 si algo no cuadra), `services.py` tiene la lógica y `store.py` guarda el estado en memoria.
+
+## Qué hice
+
+- Probé las 8 rutas de la API con Swagger y verifiqué los códigos de respuesta
+- Modifiqué `GET /salud` para entender el recorrido de una petición
+- Agregué `GET /lecturas/promedio?n=` con validación y manejo de errores
+- Monté el circuito (NodeMCU, sensor DHT22 y LED RGB) y lo conecté a la API
+
+El informe completo, con las pruebas y las respuestas a las preguntas del laboratorio, está abajo.
+
+---
+
+# Informe del laboratorio
+
+## Laboratorio 3: Estructura de un backend
 
 **Nombre:** Héctor Javier La Mota Camacho
 **Paralelo:** 104 · **Docente:** Karen Torres · **Fecha:** 20-10-2026
